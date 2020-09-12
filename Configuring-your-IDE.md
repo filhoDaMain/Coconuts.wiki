@@ -24,6 +24,7 @@ Select Project > **New Project**
 ![01](https://user-images.githubusercontent.com/44137701/92995528-5d271600-f4fc-11ea-94ad-3e1a2b315d84.png)
 
 On the window that appears select **C/C++ project** and choose the option **Project with Existing Sources**
+![02](https://user-images.githubusercontent.com/44137701/92997575-38d33580-f50c-11ea-9a70-defaa7d20cc6.png)
 
 
 ## 2. Demo application project
