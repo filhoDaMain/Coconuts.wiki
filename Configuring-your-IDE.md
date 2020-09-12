@@ -9,5 +9,6 @@ We will import into Netbeans the Coconuts library source code and the Demo appli
 We will start with a fresh Apache Netbeans, without any opened project.
 
 ## 1. Coconuts project
-### 1.1 Select File > New project
+### 1.1 New project
 
+![01](https://user-images.githubusercontent.com/44137701/92995528-5d271600-f4fc-11ea-94ad-3e1a2b315d84.png)
