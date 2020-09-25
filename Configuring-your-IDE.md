@@ -3,8 +3,10 @@
 <br/><br/>
 In this page we will use Apache Netbeans IDE as an example on how to
 1. [Configure the IDE workspace](#1-Configure-the-IDE-workspace);
-2. Configure Coconuts project properties to build the libraries;
-3. Configure the Demo project properties to build, link with Coconuts libraries and run the game.
+2. [Configure Coconuts project properties](#2-Configure-Coconuts-project-properties) to build the libraries;
+3. [Configure the Demo project properties](#3-Configure-Demo-project-properties) to build, link with Coconuts libraries and run the game.
+4. [Build Coconuts and the Demo project](#4-Build-Coconuts-and-the-Demo-project)
+
 
 ## 1. Configure the IDE workspace
 Because Coconuts is just a collection of static libraries we can't debug it without an application source code. We will use the provided Demo project as an example of a Coconuts application that links with Coconuts' libraries in order to produce an executable program that can be debugged.
@@ -59,37 +61,108 @@ Hence, we recommend to create a workspace containing both the Coconuts project a
   <img src="https://user-images.githubusercontent.com/44137701/93017295-57decf80-f5bf-11ea-8fb0-0cedcbfbe780.png"/>
 </p>
 
-**NOTE:**
 
-**If you want to tweak with the Coconuts source code, then it is advisable to import the Coconuts itself and the Application** (your game source code) **as two separate projects into your IDE workspace**.
-<br/><br/><br/><br/>
-We will use the the provided Demo source code as an example of a game application and import it alongside with the Coconuts source code.
+## 2. Configure Coconuts project properties
+* Right click on the Coconuts project and select **Properties**
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/44137701/94250817-9f4b5100-ff19-11ea-9daf-4c10b01fbfea.png"/>
+</p>
 
-We will be using the Apache Netbeans IDE as an example.
-<br/><br/>
-# Creating Netbeans projects
-Starting with a fresh Netbeans installation we will:
-1) [Create a Coconuts library Netbeans project](#1-Coconuts-library-Project);
-2) [Create a Coconuts application Netbeans project based on the provided Demo source code](#2-Demo-application-project);
-3) [Group the Coconuts library and the application in a single workspace to ease of access to both source codes](#3-Workspace-configuration);
-4) i)  [Configure Netbeans IDE to build Coconuts](#41-Build-Coconuts-library)
+* Navigate on the left panel to Build > **Pre-Build** category and edit the following properties:
 
-   II) [Configure Netbeans IDE to build an executable Demo application linked with Coconuts](#42-Build-Application-executable)
+  | Property  |  Choose  |
+  | ------------------- | ------------------- |
+  |  **Working Directory** |  path to Coconuts/**build** |
+  |  **Command Line** |  absolute_path_to_/**cmake ..** |
+  |  **Pre-build First** |  **enable** to run cmake before make as default |
 
+  **NOTE:** Don't forget the " **..** " after the cmake path on **Command Line** property! This is the relative path to the top-level CMakeLists.txt relative to the build directory you've chosen.
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/44137701/94253958-f6ebbb80-ff1d-11ea-80a1-340118f5ca6f.png"/>
+</p>
 
-## 1. Coconuts library project
-Select Project > **New Project** 
+* On Build > **Make** category edit the following properties:
 
-![01](https://user-images.githubusercontent.com/44137701/92995528-5d271600-f4fc-11ea-94ad-3e1a2b315d84.png)
+  | Property  |  Choose  |
+  | ------------------- | ------------------- |
+  |  **Working Directory** |  path to Coconuts/**build** |
+  |  **Build Command** |  **make -j** |
+  |  **Clean Command** |  **make clean** |
 
-On the window that appears select **C/C++ project** and choose the option **Project with Existing Sources**
-![02](https://user-images.githubusercontent.com/44137701/92997575-38d33580-f50c-11ea-9a70-defaa7d20cc6.png)
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/44137701/94254910-55fe0000-ff1f-11ea-9ce0-92ba548e3b43.png"/>
+</p>
 
+* On Code Assistance > **C++ Compiler** category edit the following properties:
 
-## 2. Demo application project
+  | Property  |  Choose  |
+  | ------------------- | ------------------- |
+  |  **Include Directories** |  Choose the include directories of Coconuts and all the 3rd party vendor include directories |
+  |  **Preprocessor Definitions** |  Type **GLFW_INCLUDE_NONE** |
+  |  **C++ Standard** |  Choose **version 11** |
 
-## 3. Workspace configuration
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/44137701/94256072-1e905300-ff21-11ea-9e40-cdf20b56e2f9.png"/>
+</p>
 
-## 4. Netbeans IDE configuration
-### 4.1 Build Coconuts library
-### 4.2 Build Application executable
+## 3. Configure Demo project properties
+* Right click on the Demo project and select **Properties**
+
+* On Build > **Pre-Build** category edit the following properties:
+
+  | Property  |  Choose  |
+  | ------------------- | ------------------- |
+  |  **Working Directory** |  path to Demo/**build** |
+  |  **Command Line** |  absolute_path_to_/**cmake ..** |
+  |  **Pre-build First** |  **enable** to run cmake before make as default |
+
+  **NOTE:** Don't forget the " **..** " after the cmake path on **Command Line** property! This is the relative path to the top-level CMakeLists.txt relative to the build directory you've chosen.
+
+* On Build > **Make** category edit the following properties:
+
+  | Property  |  Choose  |
+  | ------------------- | ------------------- |
+  |  **Working Directory** |  path to Demo/**build** |
+  |  **Build Command** |  **make** |
+  |  **Clean Command** |  **make clean** |
+
+* On **Run** category edit the following properties:
+
+  | Property  |  Choose  |
+  | ------------------- | ------------------- |
+  |  **Run Command** |  **./demo** (demo is the name of the output binary as you've choosen with the CMake macro **add_executable()** ) |
+  |  **Build Command** |  path to Demo/**bin** |
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/44137701/94257162-c78b7d80-ff22-11ea-9a0a-634336242387.png"/>
+</p>
+
+* On Code Assistance > **C++ Compiler** category edit the following properties:
+
+  | Property  |  Choose  |
+  | ------------------- | ------------------- |
+  |  **Include Directories** |  Choose the include dirs of Coconuts and all the 3rd party vendor include dirs provided by Coconuts |
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/44137701/94257472-42549880-ff23-11ea-93a3-fe0454376165.png"/>
+</p>
+
+## 4. Build Coconuts and the Demo project
+
+After configuring the Coconuts and the Demo project properties you should now be able to use the GUI interface of your IDE to Build, Clean-Build and Run.
+
+**NOTE:** Always Build the Coconuts before Demo project if changes have been made to Coconuts
+
+**NOTE:** Run is only available for the Demo project, since the output of Coconuts are its libraries.
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/44137701/94259343-3a4a2800-ff26-11ea-979e-353a6d5d9335.png"/>
+</p>
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/44137701/94259442-5ea60480-ff26-11ea-8176-d9864f8bc515.png"/>
+</p>
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/44137701/94259503-767d8880-ff26-11ea-964b-a6c7f41d4954.png"/>
+</p>
