@@ -156,7 +156,7 @@ After configuring the Coconuts and the Demo project properties you should now be
 **NOTE:** Run is only available for the Demo project, since the output of Coconuts are its libraries.
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/44137701/94259343-3a4a2800-ff26-11ea-979e-353a6d5d9335.png"/>
+  <img src="https://user-images.githubusercontent.com/44137701/94260354-ef311480-ff27-11ea-9f07-c28570649bdd.png"/>
 </p>
 
 <p align="center">
